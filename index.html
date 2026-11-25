@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title data-i18n="site_title">Online Ruler in Actual Size (inches, cm/mm) — measure anything!</title>
+  <meta name="description" content="Online ruler that shows a calibrated ruler in cm and inches on screen. Measure anything with actual-size screen ruler. Bilingual FR/EN.">
+  <meta name="google-adsense-account" content="ca-pub-3353013606252128">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📏</text></svg>">
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3353013606252128" crossorigin="anonymous"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo"><a href="/" data-i18n="nav_home">Home</a></div>
+      <div class="lang-switcher">
+        <button class="lang-btn" data-lang="fr" onclick="setLang('fr')" data-i18n="lang_fr">Français</button>
+        <button class="lang-btn active" data-lang="en" onclick="setLang('en')" data-i18n="lang_en">English</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <h1 data-i18n="h1">Online Ruler — Actual Size Measurements</h1>
+    <p class="subtitle" data-i18n="calibration_desc">For accurate measurements, calibrate your screen below.</p>
+
+    <!-- Ad placement top -->
+    <div style="text-align:center;margin-bottom:1.5rem;min-height:90px;background:var(--bg);border-radius:var(--radius);display:flex;align-items:center;justify-content:center;font-size:0.8rem;color:var(--text-light);border:1px dashed var(--border);padding:0.5rem;">
+      <!-- AdSense Ad Unit -->
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-3353013606252128"
+           data-ad-slot="XXXXXXXXXX"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+
+    <!-- Calibration Section -->
+    <section class="card" id="calibrationSection">
+      <h2 data-i18n="calibration_heading">Calibrate Your Screen</h2>
+      <div class="calibration-grid">
+        <div class="calibration-field">
+          <label for="diagonalInput" data-i18n="diagonal_label">Screen diagonal (inches):</label>
+          <input type="number" id="diagonalInput" step="0.1" min="3" max="100" placeholder="e.g. 15.6">
+        </div>
+        <div class="calibration-field">
+          <label for="deviceSelect" data-i18n="device_label">Or select a device:</label>
+          <select id="deviceSelect">
+            <option value="" data-i18n="device_default">-- Select device --</option>
+            <option value="macbook_13" data-i18n="device_macbook_13">MacBook Pro 13" (227)</option>
+            <option value="macbook_16" data-i18n="device_macbook_16">MacBook Pro 16" (226)</option>
+            <option value="iphone_15" data-i18n="device_iphone_15">iPhone 15 (460)</option>
+            <option value="iphone_15p" data-i18n="device_iphone_15p">iPhone 15 Pro (460)</option>
+            <option value="samsung_s24" data-i18n="device_samsung_s24">Samsung Galaxy S24 (416)</option>
+            <option value="pixel_8" data-i18n="device_pixel_8">Google Pixel 8 (427)</option>
+            <option value="ipad_pro_11" data-i18n="device_ipad_pro_11">iPad Pro 11" (264)</option>
+            <option value="ipad_pro_13" data-i18n="device_ipad_pro_13">iPad Pro 13" (264)</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn btn-primary btn-full" id="calibrateBtn" data-i18n="calibrate_btn">Calibrate</button>
+      <div class="calibration-status" id="calibrationStatus"></div>
+      <p class="calibration-note" data-i18n="calibrate_note">For best results, hold a credit card (85.6mm wide) against your screen and adjust diagonal until it matches.</p>
+    </section>
+
+    <!-- Ruler Section -->
+    <section class="card">
+      <h2 data-i18n="ruler_heading">Ruler (actual size)</h2>
+      <div class="ruler-container" id="rulerContainer">
+        <div class="ruler-canvas-wrapper">
+          <canvas id="rulerCanvas"></canvas>
+        </div>
+      </div>
+      <div class="ruler-info">
+        <span class="ppi-display" id="ppiDisplay">PPI: 96</span>
+        <span class="drag-hint" id="dragHint" data-i18n="drag_hint">Click &amp; drag to measure</span>
+      </div>
+    </section>
+
+    <!-- Measurement Result -->
+    <div class="measure-result" id="measureResult">
+      <span data-i18n="measure_result">Measured distance:</span>
+      <span id="measureCm">0.00</span> <span data-i18n="unit_cm">cm</span>
+      /
+      <span id="measureMm">0.0</span> <span data-i18n="unit_mm">mm</span>
+      /
+      <span id="measureInch">0.000</span> <span data-i18n="unit_inch">inch</span>
+    </div>
+
+    <!-- Instructions -->
+    <section class="card">
+      <h3 data-i18n="measure_heading">Measure by Click &amp; Drag</h3>
+      <p class="instructions-text" data-i18n="instructions">
+        Place your real-world object next to the screen. Use the calibrated ruler above.
+        Click and drag to measure between two points.
+      </p>
+    </section>
+
+    <!-- Ad placement bottom -->
+    <div style="text-align:center;margin-top:1.5rem;min-height:90px;background:var(--bg);border-radius:var(--radius);display:flex;align-items:center;justify-content:center;font-size:0.8rem;color:var(--text-light);border:1px dashed var(--border);padding:0.5rem;">
+      <!-- AdSense Ad Unit -->
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-3353013606252128"
+           data-ad-slot="YYYYYYYYYY"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <nav class="footer-nav">
+        <a href="/" data-i18n="nav_home">Home</a>
+        <a href="legal/privacy.html" data-i18n="nav_privacy">Privacy Policy</a>
+        <a href="legal/terms.html" data-i18n="nav_terms">Terms of Service</a>
+      </nav>
+      <hr style="border:none;border-top:1px solid var(--border);margin:1rem 0;">
+      <div class="footer-links">
+        <span data-i18n="footer_links">Also visit:</span>
+        <a href="https://pseudo-generator.com" target="_blank" rel="noopener">pseudo-generator.com</a>
+        <a href="https://maze-creator.com" target="_blank" rel="noopener">maze-creator.com</a>
+        <a href="https://deadline-calculator.com" target="_blank" rel="noopener">deadline-calculator.com</a>
+        <a href="https://tap-tempo.net" target="_blank" rel="noopener">tap-tempo.net</a>
+        <a href="https://password-check.io" target="_blank" rel="noopener">password-check.io</a>
+        <a href="https://font-picker.com" target="_blank" rel="noopener">font-picker.com</a>
+        <a href="https://color-palette.io" target="_blank" rel="noopener">color-palette.io</a>
+        <a href="https://cover-letter-generator.com" target="_blank" rel="noopener">cover-letter-generator.com</a>
+      </div>
+      <div class="footer-legal">
+        <p class="company">© 2026 Conan Holding</p>
+        <p>SIREN 978316909 — Parempuyre, France</p>
+        <p>contact@conan-nexus.com</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/translator.js"></script>
+  <script src="js/ruler.js"></script>
+</body>
+</html>

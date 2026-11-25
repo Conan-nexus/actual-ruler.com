@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://actual-ruler.com/sitemap.xml
