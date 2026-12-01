@@ -24,6 +24,9 @@ const LANG = {
     measure_result: "Measured distance:",
     instructions: "Place your real-world object next to the screen. Use the calibrated ruler above. Click and drag to measure between two points.",
     footer_links: "Also visit:",
+    // eslint-disable-next-line
+    "footer.cross-title": "Tools:",
+    footer_cross_title: "Tools:",
     lang_fr: "Français",
     lang_en: "English",
     calibrating: "Calibrating...",
@@ -86,6 +89,7 @@ const LANG = {
     measure_result: "Distance mesurée :",
     instructions: "Placez votre objet réel contre l'écran. Utilisez la règle calibrée ci-dessus. Cliquez et glissez pour mesurer entre deux points.",
     footer_links: "Visitez aussi :",
+    footer_cross_title: "Outils :",
     lang_fr: "Français",
     lang_en: "English",
     calibrating: "Calibrage...",
