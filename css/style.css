@@ -73,15 +73,28 @@ a:hover {
   flex-wrap: wrap;
 }
 
-.logo a {
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
   font-size: 1.1rem;
   font-weight: 700;
   color: var(--text);
+  text-decoration: none;
 }
 
-.logo a:hover {
+.logo:hover {
   color: var(--primary);
   text-decoration: none;
+}
+
+.logo .logo-img {
+  width: 20px;
+  height: 20px;
+  max-width: 20px;
+  max-height: 20px;
+  border-radius: 3px;
+  vertical-align: middle;
 }
 
 .lang-switcher {
