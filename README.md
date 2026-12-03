@@ -12,7 +12,3 @@ Measure anything on your screen — actual size, no app required.
 - Bilingual FR/EN
 
 Built with vanilla HTML/CSS/JS — everything runs client-side.
-
-## Product Hunt
-
-🚀 [View on Product Hunt](https://www.producthunt.com/)
