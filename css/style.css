@@ -125,6 +125,34 @@ a:hover {
   border-color: var(--primary);
 }
 
+/* ===== SITE NAV ===== */
+.site-nav {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 1rem 0.5rem;
+  display: flex;
+  gap: 0.25rem;
+  flex-wrap: wrap;
+}
+.site-nav a {
+  padding: 0.3rem 0.8rem;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-light);
+  text-decoration: none;
+  transition: all 0.2s;
+}
+.site-nav a:hover {
+  background: var(--bg);
+  color: var(--primary);
+  text-decoration: none;
+}
+.site-nav a.active {
+  background: var(--primary);
+  color: #fff;
+}
+
 /* ===== MAIN CONTENT ===== */
 main {
   flex: 1;

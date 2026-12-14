@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="blog_title">Blog — Online Ruler Tips & Guides | Actual Ruler</title>
+  <meta name="description" content="Read our blog for tips, guides, and comparisons about online rulers, screen measurement, and calibration techniques.">
+  <link rel="canonical" href="https://actual-ruler.com/blog/">
+  <meta property="og:url" content="https://actual-ruler.com/blog/">
+  <meta property="og:type" content="blog">
+  <meta property="og:image" content="https://actual-ruler.com/img/logo.png">
+  <meta name="robots" content="index, follow">
+  <link rel="alternate" hreflang="en" href="https://actual-ruler.com/blog/">
+  <link rel="alternate" hreflang="fr" href="https://actual-ruler.com/blog/fr">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .blog-list { max-width: 720px; margin: 0 auto; padding: 1.5rem; }
+    .blog-list h1 { margin-bottom: 0.5rem; }
+    .blog-list .subtitle { color: var(--text-light); margin-bottom: 2rem; }
+    .blog-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; margin-bottom: 1.5rem; transition: box-shadow 0.2s; }
+    .blog-card:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+    .blog-card h2 { margin: 0 0 0.5rem 0; font-size: 1.3rem; }
+    .blog-card h2 a { color: var(--text); text-decoration: none; }
+    .blog-card h2 a:hover { color: var(--accent); }
+    .blog-card .meta { font-size: 0.85rem; color: var(--text-light); margin-bottom: 0.6rem; }
+    .blog-card p { margin: 0; line-height: 1.6; }
+    .blog-card .read-more { display: inline-block; margin-top: 0.8rem; font-weight: 600; }
+    .lang-tabs { display: flex; gap: 0.5rem; margin-bottom: 2rem; }
+    .lang-tabs a { padding: 0.4rem 1rem; border-radius: 20px; background: var(--bg); border: 1px solid var(--border); text-decoration: none; color: var(--text); font-size: 0.9rem; }
+    .lang-tabs a.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .blog-content { max-width: 720px; margin: 0 auto; padding: 1.5rem; line-height: 1.7; }
+    .blog-content h2 { margin-top: 2rem; }
+    .blog-content ol li, .blog-content ul li { margin-bottom: 0.8rem; }
+    .blog-content .tip { background: #f0f9ff; border-left: 4px solid #3b82f6; padding: 0.8rem 1.2rem; border-radius: 8px; margin: 1.5rem 0; }
+    .blog-content table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; }
+    .blog-content th, .blog-content td { border: 1px solid var(--border); padding: 0.6rem 0.8rem; text-align: left; }
+    .blog-content th { background: var(--bg); font-weight: 600; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="logo"><img src="../img/logo.png" alt="Actual Ruler" class="logo-img"> Actual Ruler</a>
+      <div class="lang-switcher">
+        <button class="lang-btn" data-lang="fr" onclick="setLang('fr')" data-i18n="lang_fr">Français</button>
+        <button class="lang-btn active" data-lang="en" onclick="setLang('en')" data-i18n="lang_en">English</button>
+      </div>
+    </div>
+    <nav class="site-nav">
+      <a href="/" data-i18n="nav_home">Home</a>
+      <a href="/guide/" data-i18n="guide_link">Guide</a>
+      <a href="/blog/" class="active" data-i18n="blog_link">Blog</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="blog-list">
+      <h1 data-i18n="blog_h1">Online Ruler Blog</h1>
+      <p class="subtitle" data-i18n="blog_subtitle">Tips, guides and comparisons for accurate screen measurements.</p>
+
+      <div class="lang-tabs" data-i18n-ignore>
+        <a href="/blog/" class="active">🇬🇧 English</a>
+        <a href="/blog/fr">🇫🇷 Français</a>
+      </div>
+
+      <!-- Article 1 EN -->
+      <article class="blog-card" itemscope itemtype="https://schema.org/BlogPosting">
+        <meta itemprop="datePublished" content="2026-12-14">
+        <meta itemprop="author" content="Actual Ruler Team">
+        <h2 itemprop="headline"><a href="/blog/how-to-measure-anything-online-ruler">How to Measure Anything with an Online Ruler: The Complete Guide</a></h2>
+        <div class="meta">
+          <span itemprop="dateModified">December 14, 2026</span> — <span itemprop="wordCount">~950 words</span>
+        </div>
+        <p itemprop="description">From paperclips to furniture, learn how to measure virtually any object using your screen. This comprehensive guide covers calibration, pro tips, unit conversions, and everything you need to know.</p>
+        <a href="/blog/how-to-measure-anything-online-ruler" class="read-more" data-i18n="blog_read_more">Read More →</a>
+      </article>
+
+      <!-- Article 2 EN -->
+      <article class="blog-card" itemscope itemtype="https://schema.org/BlogPosting">
+        <meta itemprop="datePublished" content="2026-12-14">
+        <meta itemprop="author" content="Actual Ruler Team">
+        <h2 itemprop="headline"><a href="/blog/online-ruler-vs-real-ruler-accuracy">Online Ruler vs Real Ruler: Accuracy Comparison</a></h2>
+        <div class="meta">
+          <span itemprop="dateModified">December 14, 2026</span> — <span itemprop="wordCount">~900 words</span>
+        </div>
+        <p itemprop="description">How does an online ruler stack up against a physical ruler? We put them head-to-head with real-world tests. See the accuracy data, pros and cons, and when to use each tool.</p>
+        <a href="/blog/online-ruler-vs-real-ruler-accuracy" class="read-more" data-i18n="blog_read_more">Read More →</a>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="cross-links">
+        <strong data-i18n="footer.cross-title">Outils :</strong>
+        <a href="https://pseudo-generator.com">Pseudo Generator</a> •
+        <a href="https://maze-creator.com">Maze Generator</a> •
+        <a href="https://deadline-calculator.com">Deadline Calculator</a> •
+        <a href="https://tap-tempo.net">BPM Counter</a> •
+        <a href="https://actual-ruler.com">Actual Ruler</a> •
+        <a href="https://font-picker.com">Font Picker</a> •
+        <a href="https://check-my-password.com">Password Check</a> •
+        <a href="https://color-palette.net">Color Palette</a> •
+        <a href="https://cover-letter-generator.com">Cover Letter Generator</a>
+      </div>
+      <div class="footer-bottom">
+        <h4>Informations Légales</h4>
+        <div class="legal-links">
+          <a href="../legal/privacy">Confidentialité</a>
+          <a href="../legal/mentions-legales">Mentions Légales</a>
+          <a href="../legal/terms">CGU</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/translator.js"></script>
+</body>
+</html>
