@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Ring Size Chart & Sizer — Measure Your Ring Size Online | Actual Ruler</title>
+  <meta name="description" content="Find your ring size instantly. Compare your ring against actual-size circles for US sizes 3–13. Conversion table: US, UK, FR, JP, mm. Free online ring sizer.">
+  <meta name="google-adsense-account" content="ca-pub-3353013606252128">
+  <link rel="canonical" href="https://actual-ruler.com/tools/ring-size">
+  <meta property="og:url" content="https://actual-ruler.com/tools/ring-size">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ring Size Chart & Sizer — Measure Your Ring Size Online">
+  <meta property="og:description" content="Find your ring size instantly. Compare your ring against actual-size circles for US sizes 3–13. Conversion table: US, UK, FR, JP, mm.">
+  <meta property="og:image" content="https://actual-ruler.com/img/logo.png">
+  <meta name="robots" content="index, follow">
+  <link rel="alternate" hreflang="en" href="https://actual-ruler.com/tools/ring-size">
+  <link rel="alternate" hreflang="fr" href="https://actual-ruler.com/tools/ring-size">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💍</text></svg>">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3353013606252128" crossorigin="anonymous"></script>
+  <style>
+    /* ─── Ring Sizer Page Styles ─── */
+    .ring-intro {
+      text-align: center;
+      color: var(--text-light);
+      margin-bottom: 2rem;
+      font-size: 0.95rem;
+    }
+    .ring-instruction {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      margin-bottom: 1.5rem;
+      border-left: 4px solid var(--primary);
+    }
+    .ring-instruction h2 {
+      font-size: 1.15rem;
+      margin-bottom: 0.5rem;
+    }
+    .ring-instruction ol {
+      padding-left: 1.25rem;
+      font-size: 0.9rem;
+      color: var(--text-light);
+      line-height: 1.8;
+    }
+    /* ─── Calibration note ─── */
+    .calib-note {
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-radius: var(--radius);
+      padding: 0.75rem 1rem;
+      margin-bottom: 1.5rem;
+      font-size: 0.85rem;
+      color: #0369a1;
+      text-align: center;
+    }
+    /* ─── Ring circles grid ─── */
+    .ring-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2.5rem 3rem;
+      padding: 1.5rem 0.5rem;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 1.5rem;
+    }
+    .ring-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+    .ring-item:hover {
+      transform: scale(1.05);
+    }
+    .ring-item.selected {
+      transform: scale(1.08);
+    }
+    .ring-circle {
+      border-radius: 50%;
+      border: 2px solid var(--primary);
+      background: transparent;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: box-shadow 0.2s, border-color 0.2s;
+      /* Physical mm sizes via CSS mm unit */
+    }
+    .ring-circle-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: 1px dashed rgba(37,99,235,0.25);
+    }
+    .ring-item.selected .ring-circle {
+      border-color: var(--secondary);
+      box-shadow: 0 0 0 3px rgba(245,158,11,0.3);
+    }
+    .ring-item.selected .ring-circle-inner {
+      border-color: rgba(245,158,11,0.3);
+    }
+    .ring-label {
+      margin-top: 0.5rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-light);
+      text-align: center;
+      white-space: nowrap;
+    }
+    .ring-item.selected .ring-label {
+      color: var(--secondary);
+      font-weight: 700;
+    }
+    /* ─── Size info panel ─── */
+    .size-info {
+      display: none;
+      background: linear-gradient(135deg, var(--primary), #1d4ed8);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      text-align: center;
+      box-shadow: var(--shadow-lg);
+    }
+    .size-info.visible {
+      display: block;
+    }
+    .size-info h3 {
+      font-size: 1rem;
+      font-weight: 400;
+      margin-bottom: 0.5rem;
+      opacity: 0.9;
+    }
+    .size-info .size-name {
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 0.75rem;
+    }
+    .size-conversions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem 1.5rem;
+      font-size: 0.95rem;
+    }
+    .size-conversions span {
+      background: rgba(255,255,255,0.15);
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+    }
+    .size-conversions strong {
+      font-weight: 700;
+    }
+    /* ─── Conversion table ─── */
+    .conv-table-wrapper {
+      overflow-x: auto;
+      margin-bottom: 1.5rem;
+    }
+    .conv-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .conv-table thead {
+      background: var(--primary);
+      color: #fff;
+    }
+    .conv-table th {
+      padding: 0.65rem 0.5rem;
+      font-weight: 600;
+      text-align: center;
+      font-size: 0.8rem;
+    }
+    .conv-table td {
+      padding: 0.5rem;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.85rem;
+    }
+    .conv-table tbody tr:hover {
+      background: #f0f4ff;
+    }
+    .conv-table tbody tr.selected-row {
+      background: #fef3c7;
+      font-weight: 600;
+    }
+    .conv-table tbody tr:nth-child(even) {
+      background: var(--bg);
+    }
+    .conv-table tbody tr:nth-child(even):hover {
+      background: #e8eeff;
+    }
+    .conv-table tbody tr.selected-row:nth-child(even) {
+      background: #fef3c7;
+    }
+    /* ─── Printable sizer ─── */
+    .print-sizer {
+      background: var(--card-bg);
+      border: 2px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+    .print-sizer h3 {
+      font-size: 1.15rem;
+      margin-bottom: 0.5rem;
+    }
+    .print-sizer p {
+      font-size: 0.9rem;
+      color: var(--text-light);
+      margin-bottom: 1rem;
+    }
+    .print-sizer .btn {
+      margin-bottom: 1rem;
+    }
+    .print-strip {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 1rem;
+      margin-top: 1rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: #fff;
+    }
+    .print-strip.visible {
+      display: flex;
+    }
+    .print-strip-label {
+      font-size: 0.7rem;
+      color: var(--text-light);
+      text-align: center;
+    }
+    .strip-segment {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      max-width: 320px;
+      padding: 0.15rem 0;
+      border-bottom: 1px solid #ddd;
+    }
+    .strip-segment .seg-size {
+      font-size: 0.65rem;
+      font-weight: 600;
+      color: var(--text);
+      min-width: 2rem;
+    }
+    .strip-segment .seg-bar {
+      flex: 1;
+      height: 4px;
+      background: var(--primary);
+      margin: 0 0.5rem;
+      border-radius: 2px;
+    }
+    .strip-segment .seg-mm {
+      font-size: 0.6rem;
+      color: var(--text-light);
+      min-width: 2.5rem;
+      text-align: right;
+    }
+    /* ─── Educational content ─── */
+    .edu-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .edu-card h2 {
+      font-size: 1.25rem;
+      margin-bottom: 1rem;
+    }
+    .edu-card h3 {
+      font-size: 1.05rem;
+      margin-top: 1.25rem;
+      margin-bottom: 0.5rem;
+    }
+    .edu-card p, .edu-card li {
+      font-size: 0.9rem;
+      color: var(--text-light);
+      line-height: 1.7;
+    }
+    .edu-card ul, .edu-card ol {
+      padding-left: 1.25rem;
+      margin-bottom: 0.75rem;
+    }
+    .edu-card li {
+      margin-bottom: 0.4rem;
+    }
+    .edu-card .tip-box {
+      background: #f0f9ff;
+      border-left: 4px solid var(--primary);
+      padding: 0.75rem 1rem;
+      border-radius: 6px;
+      margin: 1rem 0;
+      font-size: 0.9rem;
+    }
+    /* ─── Responsive ─── */
+    @media (max-width: 600px) {
+      .ring-grid {
+        gap: 1.5rem 2rem;
+        padding: 1rem 0.25rem;
+      }
+      .ring-label {
+        font-size: 0.65rem;
+      }
+      .size-info .size-name {
+        font-size: 1.5rem;
+      }
+      .size-conversions {
+        font-size: 0.85rem;
+        gap: 0.5rem 1rem;
+      }
+      .conv-table th,
+      .conv-table td {
+        padding: 0.4rem 0.3rem;
+        font-size: 0.75rem;
+      }
+    }
+    @media print {
+      .site-header, .site-footer, .lang-switcher, .site-nav, .calib-note { display: none !important; }
+      .print-sizer { border: 1px solid #000; }
+      .print-strip { display: flex !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="logo"><img src="/img/logo.png" alt="Actual Ruler" class="logo-img"> Actual Ruler</a>
+      <div class="lang-switcher">
+        <button class="lang-btn" data-lang="fr" onclick="setLang('fr')" data-i18n="lang_fr">Français</button>
+        <button class="lang-btn active" data-lang="en" onclick="setLang('en')" data-i18n="lang_en">English</button>
+      </div>
+    </div>
+    <nav class="site-nav">
+      <a href="/" data-i18n="nav_home">Home</a>
+      <a href="/guide/" data-i18n="guide_link">Guide</a>
+      <a href="/blog/" data-i18n="blog_link">Blog</a>
+      <a href="/tools/ring-size" class="active" data-i18n="ring_sizer">Ring Sizer</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1 data-i18n="h1">Ring Size Chart &amp; Sizer — Measure Your Ring Size Online</h1>
+    <p class="ring-intro" data-i18n="intro">Place your existing ring over the circles below to find your size. Each circle is shown at actual size.</p>
+
+    <!-- Calibration note -->
+    <div class="calib-note" data-i18n="calib_note">⚠️ For best accuracy, view this page on a device with correct screen DPI. You can verify with the ruler on the <a href="/">homepage</a>.</div>
+
+    <!-- How to use instruction -->
+    <div class="ring-instruction">
+      <h2 data-i18n="howto_title">How to Use This Ring Sizer</h2>
+      <ol>
+        <li data-i18n="howto_step1"><strong>Place your ring</strong> directly on the screen over each circle below.</li>
+        <li data-i18n="howto_step2"><strong>Find the circle</strong> that matches the inner edge of your ring.</li>
+        <li data-i18n="howto_step3"><strong>Click that circle</strong> to see the US, UK, FR, and JP size equivalents.</li>
+        <li data-i18n="howto_step4">If your ring falls between two sizes, <strong>choose the larger size</strong> for a comfortable fit.</li>
+      </ol>
+    </div>
+
+    <!-- Ring circles grid -->
+    <div class="ring-grid" id="ringGrid"></div>
+
+    <!-- Selected size info -->
+    <div class="size-info" id="sizeInfo">
+      <h3 data-i18n="selected_size">Your Ring Size</h3>
+      <div class="size-name" id="sizeName">US 7</div>
+      <div class="size-conversions">
+        <span><strong data-i18n="us_label">US:</strong> <span id="infoUS">7</span></span>
+        <span><strong data-i18n="uk_label">UK:</strong> <span id="infoUK">N</span></span>
+        <span><strong data-i18n="fr_label">FR:</strong> <span id="infoFR">56</span></span>
+        <span><strong data-i18n="jp_label">JP:</strong> <span id="infoJP">12</span></span>
+        <span><strong data-i18n="mm_label">Ø mm:</strong> <span id="infoMM">17.2</span></span>
+      </div>
+    </div>
+
+    <!-- Conversion table -->
+    <div class="card">
+      <h2 data-i18n="table_title">Ring Size Conversion Table</h2>
+      <div class="conv-table-wrapper">
+        <table class="conv-table" id="convTable">
+          <thead>
+            <tr>
+              <th data-i18n="th_us">US</th>
+              <th data-i18n="th_uk">UK</th>
+              <th data-i18n="th_fr">FR</th>
+              <th data-i18n="th_jp">JP</th>
+              <th data-i18n="th_mm">Ø mm</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Printable ring sizer -->
+    <div class="print-sizer">
+      <h3 data-i18n="print_title">Printable Ring Sizer</h3>
+      <p data-i18n="print_desc">Prefer a paper strip? Click below to show a printable ring-sizer strip. Cut it out, wrap it around your finger, and read the size.</p>
+      <button class="btn btn-secondary" onclick="togglePrintStrip()" data-i18n="print_btn">Show Printable Strip</button>
+      <div class="print-strip" id="printStrip">
+        <div class="print-strip-label" data-i18n="print_instructions">Cut along the line, wrap around your finger, and read the size where the end meets.</div>
+        <div id="stripContent"></div>
+      </div>
+    </div>
+
+    <!-- Educational content -->
+    <section class="edu-card">
+      <h2 data-i18n="edu_title">How to Measure Ring Size at Home</h2>
+
+      <h3 data-i18n="edu_method1_title">Method 1: Use an Existing Ring (Best)</h3>
+      <p data-i18n="edu_method1_text">If you already have a ring that fits the correct finger, this is the most reliable method. Simply place it on the circles above and find the closest match to the inner diameter. Measure the inside edge — not the outer edge of the band.</p>
+
+      <h3 data-i18n="edu_method2_title">Method 2: Printable Strip Sizer</h3>
+      <p data-i18n="edu_method2_text">Use the printable ring sizer above. Cut the strip, wrap it snugly around your finger, and note the size where the end aligns. Make sure the strip sits at the base of your finger (where the ring will sit) and is not too tight.</p>
+
+      <h3 data-i18n="edu_method3_title">Method 3: Measure Inner Diameter with a Ruler</h3>
+      <p data-i18n="edu_method3_text">If you have a ruler but no printed sizer, measure the inner diameter of a ring you already own. Place the ring on a ruler and measure the widest distance across the inside opening. Then use the conversion table above to find the corresponding US, UK, FR, or JP size.</p>
+
+      <div class="tip-box">
+        <strong data-i18n="edu_tip_title">💡 Pro Tips:</strong><br>
+        <span data-i18n="edu_tip1">• Measure your finger at the end of the day when fingers are slightly larger.</span><br>
+        <span data-i18n="edu_tip2">• Avoid measuring cold fingers — they are smaller than usual.</span><br>
+        <span data-i18n="edu_tip3">• For wide bands (over 6mm), consider going up half a size for comfort.</span><br>
+        <span data-i18n="edu_tip4">• Your dominant hand usually has slightly larger fingers.</span>
+      </div>
+
+      <h3 data-i18n="edu_common_title">Common Ring Size Mistakes to Avoid</h3>
+      <ul>
+        <li data-i18n="edu_mistake1"><strong>Measuring the outer diameter</strong> — always measure the inner diameter where the finger goes.</li>
+        <li data-i18n="edu_mistake2"><strong>Using a string that stretches</strong> — non-stretch material (paper, tape) gives more accurate results.</li>
+        <li data-i18n="edu_mistake3"><strong>Ignoring knuckle size</strong> — the ring must pass over your knuckle. If your knuckle is much larger than your finger base, measure both.</li>
+        <li data-i18n="edu_mistake4"><strong>Guessing for someone else</strong> — ring sizes are personal. Borrow a ring they already wear for the best result.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="cross-links">
+        <strong data-i18n="footer_tools">Outils :</strong>
+        <a href="https://pseudo-generator.com">Pseudo Generator</a> •
+        <a href="https://maze-creator.com">Maze Generator</a> •
+        <a href="https://deadline-calculator.com">Deadline Calculator</a> •
+        <a href="https://tap-tempo.net">BPM Counter</a> •
+        <a href="https://actual-ruler.com">Actual Ruler</a> •
+        <a href="https://font-picker.com">Font Picker</a> •
+        <a href="https://check-my-password.com">Password Check</a> •
+        <a href="https://color-palette.net">Color Palette</a> •
+        <a href="https://cover-letter-generator.com">Cover Letter Generator</a>
+      </div>
+      <div class="footer-bottom">
+        <h4 data-i18n="legal_heading">Informations Légales</h4>
+        <div class="legal-links">
+          <a href="/legal/privacy" data-i18n="privacy">Confidentialité</a>
+          <a href="/legal/mentions-legales" data-i18n="legal_notice">Mentions Légales</a>
+          <a href="/legal/terms" data-i18n="terms">CGU</a>
+        </div>
+        <p class="copyright" data-i18n="copyright">© 2026 Conan Holding. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* ─── Ring Size Data ─── */
+    const RING_SIZES = [
+      { us: 3,   uk: 'F',   fr: 44,   jp: 4,  mm: 14.0 },
+      { us: 3.5, uk: 'G',   fr: 45.5, jp: 5,  mm: 14.4 },
+      { us: 4,   uk: 'H',   fr: 47,   jp: 6,  mm: 14.8 },
+      { us: 4.5, uk: 'I',   fr: 48.5, jp: 7,  mm: 15.2 },
+      { us: 5,   uk: 'J',   fr: 50,   jp: 8,  mm: 15.6 },
+      { us: 5.5, uk: 'K',   fr: 51.5, jp: 9,  mm: 16.0 },
+      { us: 6,   uk: 'L',   fr: 53,   jp: 10, mm: 16.4 },
+      { us: 6.5, uk: 'M',   fr: 54.5, jp: 11, mm: 16.8 },
+      { us: 7,   uk: 'N',   fr: 56,   jp: 12, mm: 17.2 },
+      { us: 7.5, uk: 'O',   fr: 57.5, jp: 13, mm: 17.6 },
+      { us: 8,   uk: 'P',   fr: 59,   jp: 14, mm: 18.0 },
+      { us: 8.5, uk: 'Q',   fr: 60.5, jp: 15, mm: 18.4 },
+      { us: 9,   uk: 'R',   fr: 62,   jp: 16, mm: 18.8 },
+      { us: 9.5, uk: 'S',   fr: 63.5, jp: 17, mm: 19.2 },
+      { us: 10,  uk: 'T',   fr: 65,   jp: 18, mm: 19.6 },
+      { us: 10.5,uk: 'U',   fr: 66.5, jp: 19, mm: 20.0 },
+      { us: 11,  uk: 'V',   fr: 68,   jp: 20, mm: 20.4 },
+      { us: 11.5,uk: 'W',   fr: 69.5, jp: 21, mm: 20.8 },
+      { us: 12,  uk: 'X',   fr: 71,   jp: 22, mm: 21.2 },
+      { us: 12.5,uk: 'Y',   fr: 72.5, jp: 23, mm: 21.6 },
+      { us: 13,  uk: 'Z',   fr: 74,   jp: 24, mm: 22.0 }
+    ];
+
+    /* ─── Build ring circles ─── */
+    function buildRings() {
+      const grid = document.getElementById('ringGrid');
+      grid.innerHTML = '';
+      RING_SIZES.forEach((s, idx) => {
+        const item = document.createElement('div');
+        item.className = 'ring-item';
+        item.dataset.idx = idx;
+
+        const circle = document.createElement('div');
+        circle.className = 'ring-circle';
+        // CSS mm unit for actual physical size
+        const mm = s.mm;
+        circle.style.width = mm + 'mm';
+        circle.style.height = mm + 'mm';
+
+        const inner = document.createElement('div');
+        inner.className = 'ring-circle-inner';
+        circle.appendChild(inner);
+
+        const label = document.createElement('div');
+        label.className = 'ring-label';
+        label.textContent = 'US ' + s.us + ' (' + s.mm + 'mm)';
+
+        item.appendChild(circle);
+        item.appendChild(label);
+
+        item.addEventListener('click', function(e) {
+          selectRing(idx);
+        });
+
+        grid.appendChild(item);
+      });
+    }
+
+    /* ─── Select a ring ─── */
+    let selectedIdx = -1;
+
+    function selectRing(idx) {
+      selectedIdx = idx;
+      const items = document.querySelectorAll('.ring-item');
+      items.forEach((el, i) => {
+        el.classList.toggle('selected', i === idx);
+      });
+
+      // Highlight table row
+      const rows = document.querySelectorAll('#tableBody tr');
+      rows.forEach((el, i) => {
+        el.classList.toggle('selected-row', i === idx);
+      });
+
+      // Show info panel
+      const s = RING_SIZES[idx];
+      const info = document.getElementById('sizeInfo');
+      info.classList.add('visible');
+      document.getElementById('sizeName').textContent = 'US ' + s.us;
+      document.getElementById('infoUS').textContent = s.us;
+      document.getElementById('infoUK').textContent = s.uk;
+      document.getElementById('infoFR').textContent = s.fr;
+      document.getElementById('infoJP').textContent = s.jp;
+      document.getElementById('infoMM').textContent = s.mm;
+    }
+
+    /* ─── Build conversion table ─── */
+    function buildTable() {
+      const tbody = document.getElementById('tableBody');
+      tbody.innerHTML = '';
+      RING_SIZES.forEach((s, idx) => {
+        const tr = document.createElement('tr');
+        tr.dataset.idx = idx;
+        tr.innerHTML = '<td>' + s.us + '</td><td>' + s.uk + '</td><td>' + s.fr + '</td><td>' + s.jp + '</td><td>' + s.mm + '</td>';
+        tr.addEventListener('click', function() {
+          selectRing(idx);
+        });
+        tbody.appendChild(tr);
+      });
+    }
+
+    /* ─── Printable strip ─── */
+    function togglePrintStrip() {
+      const strip = document.getElementById('printStrip');
+      const isVisible = strip.classList.contains('visible');
+      if (isVisible) {
+        strip.classList.remove('visible');
+      } else {
+        strip.classList.add('visible');
+        buildStrip();
+      }
+    }
+
+    function buildStrip() {
+      const container = document.getElementById('stripContent');
+      container.innerHTML = '';
+      RING_SIZES.forEach((s) => {
+        const seg = document.createElement('div');
+        seg.className = 'strip-segment';
+        seg.innerHTML = '<span class="seg-size">US ' + s.us + '</span><div class="seg-bar" style="width:' + (s.mm * 2) + 'px"></div><span class="seg-mm">' + s.mm + 'mm</span>';
+        container.appendChild(seg);
+      });
+    }
+
+    /* ─── Init ─── */
+    buildRings();
+    buildTable();
+
+    /* ─── Bilingual i18n ─── */
+    const LANG = {
+      en: {
+        'lang_fr': 'Français',
+        'lang_en': 'English',
+        'nav_home': 'Home',
+        'guide_link': 'Guide',
+        'blog_link': 'Blog',
+        'ring_sizer': 'Ring Sizer',
+        'h1': 'Ring Size Chart & Sizer — Measure Your Ring Size Online',
+        'intro': 'Place your existing ring over the circles below to find your size. Each circle is shown at actual size.',
+        'calib_note': '⚠️ For best accuracy, view this page on a device with correct screen DPI. You can verify with the ruler on the homepage.',
+        'howto_title': 'How to Use This Ring Sizer',
+        'howto_step1': '<strong>Place your ring</strong> directly on the screen over each circle below.',
+        'howto_step2': '<strong>Find the circle</strong> that matches the inner edge of your ring.',
+        'howto_step3': '<strong>Click that circle</strong> to see the US, UK, FR, and JP size equivalents.',
+        'howto_step4': 'If your ring falls between two sizes, <strong>choose the larger size</strong> for a comfortable fit.',
+        'selected_size': 'Your Ring Size',
+        'us_label': 'US:',
+        'uk_label': 'UK:',
+        'fr_label': 'FR:',
+        'jp_label': 'JP:',
+        'mm_label': 'Ø mm:',
+        'table_title': 'Ring Size Conversion Table',
+        'th_us': 'US',
+        'th_uk': 'UK',
+        'th_fr': 'FR',
+        'th_jp': 'JP',
+        'th_mm': 'Ø mm',
+        'print_title': 'Printable Ring Sizer',
+        'print_desc': 'Prefer a paper strip? Click below to show a printable ring-sizer strip. Cut it out, wrap it around your finger, and read the size.',
+        'print_btn': 'Show Printable Strip',
+        'print_instructions': 'Cut along the line, wrap around your finger, and read the size where the end meets.',
+        'edu_title': 'How to Measure Ring Size at Home',
+        'edu_method1_title': 'Method 1: Use an Existing Ring (Best)',
+        'edu_method1_text': 'If you already have a ring that fits the correct finger, this is the most reliable method. Simply place it on the circles above and find the closest match to the inner diameter. Measure the inside edge — not the outer edge of the band.',
+        'edu_method2_title': 'Method 2: Printable Strip Sizer',
+        'edu_method2_text': 'Use the printable ring sizer above. Cut the strip, wrap it snugly around your finger, and note the size where the end aligns. Make sure the strip sits at the base of your finger (where the ring will sit) and is not too tight.',
+        'edu_method3_title': 'Method 3: Measure Inner Diameter with a Ruler',
+        'edu_method3_text': 'If you have a ruler but no printed sizer, measure the inner diameter of a ring you already own. Place the ring on a ruler and measure the widest distance across the inside opening. Then use the conversion table above to find the corresponding US, UK, FR, or JP size.',
+        'edu_tip_title': '💡 Pro Tips:',
+        'edu_tip1': '• Measure your finger at the end of the day when fingers are slightly larger.',
+        'edu_tip2': '• Avoid measuring cold fingers — they are smaller than usual.',
+        'edu_tip3': '• For wide bands (over 6mm), consider going up half a size for comfort.',
+        'edu_tip4': '• Your dominant hand usually has slightly larger fingers.',
+        'edu_common_title': 'Common Ring Size Mistakes to Avoid',
+        'edu_mistake1': '<strong>Measuring the outer diameter</strong> — always measure the inner diameter where the finger goes.',
+        'edu_mistake2': '<strong>Using a string that stretches</strong> — non-stretch material (paper, tape) gives more accurate results.',
+        'edu_mistake3': '<strong>Ignoring knuckle size</strong> — the ring must pass over your knuckle. If your knuckle is much larger than your finger base, measure both.',
+        'edu_mistake4': '<strong>Guessing for someone else</strong> — ring sizes are personal. Borrow a ring they already wear for the best result.',
+        'footer_tools': 'Outils :',
+        'legal_heading': 'Informations Légales',
+        'privacy': 'Confidentialité',
+        'legal_notice': 'Mentions Légales',
+        'terms': 'CGU',
+        'copyright': '© 2026 Conan Holding. All rights reserved.'
+      },
+      fr: {
+        'lang_fr': 'Français',
+        'lang_en': 'English',
+        'nav_home': 'Accueil',
+        'guide_link': 'Guide',
+        'blog_link': 'Blog',
+        'ring_sizer': 'Taille Bague',
+        'h1': 'Guide des Tailles de Bague — Mesurez Votre Taille en Ligne',
+        'intro': 'Placez votre bague sur les cercles ci-dessous pour trouver votre taille. Chaque cercle est affiché en taille réelle.',
+        'calib_note': '⚠️ Pour une meilleure précision, consultez cette page sur un appareil avec un DPI d\'écran correct. Vous pouvez vérifier avec la règle sur la page d\'accueil.',
+        'howto_title': 'Comment Utiliser Ce Guide de Taille de Bague',
+        'howto_step1': '<strong>Placez votre bague</strong> directement sur l\'écran au-dessus de chaque cercle.',
+        'howto_step2': '<strong>Trouvez le cercle</strong> qui correspond au bord intérieur de votre bague.',
+        'howto_step3': '<strong>Cliquez sur ce cercle</strong> pour voir les équivalences US, UK, FR et JP.',
+        'howto_step4': 'Si votre bague se situe entre deux tailles, <strong>choisissez la plus grande</strong> pour un ajustement confortable.',
+        'selected_size': 'Votre Taille de Bague',
+        'us_label': 'US :',
+        'uk_label': 'UK :',
+        'fr_label': 'FR :',
+        'jp_label': 'JP :',
+        'mm_label': 'Ø mm :',
+        'table_title': 'Tableau de Conversion des Tailles de Bague',
+        'th_us': 'US',
+        'th_uk': 'UK',
+        'th_fr': 'FR',
+        'th_jp': 'JP',
+        'th_mm': 'Ø mm',
+        'print_title': 'Bagier Imprimable',
+        'print_desc': 'Vous préférez une bande en papier ? Cliquez ci-dessous pour afficher un bagier imprimable. Découpez-le, enroulez-le autour de votre doigt et lisez la taille.',
+        'print_btn': 'Afficher la Bande Imprimable',
+        'print_instructions': 'Découpez le long de la ligne, enroulez autour de votre doigt et lisez la taille là où l\'extrémité se rejoint.',
+        'edu_title': 'Comment Mesurer la Taille de Bague à la Maison',
+        'edu_method1_title': 'Méthode 1 : Utiliser une Bague Existante (Meilleure)',
+        'edu_method1_text': 'Si vous avez déjà une bague qui vous va, c\'est la méthode la plus fiable. Placez-la sur les cercles ci-dessus et trouvez la correspondance la plus proche avec le diamètre intérieur. Mesurez le bord intérieur — pas le bord extérieur de l\'anneau.',
+        'edu_method2_title': 'Méthode 2 : Bagier Imprimable',
+        'edu_method2_text': 'Utilisez le bagier imprimable ci-dessus. Découpez la bande, enroulez-la autour de votre doigt et notez la taille où l\'extrémité s\'aligne. Assurez-vous que la bande est à la base de votre doigt (là où la bague sera portée) et pas trop serrée.',
+        'edu_method3_title': 'Méthode 3 : Mesurer le Diamètre Intérieur avec une Règle',
+        'edu_method3_text': 'Si vous avez une règle mais pas de bagier imprimé, mesurez le diamètre intérieur d\'une bague que vous possédez déjà. Placez la bague sur une règle et mesurez la distance la plus large à travers l\'ouverture intérieure. Utilisez ensuite le tableau de conversion ci-dessus pour trouver la taille US, UK, FR ou JP correspondante.',
+        'edu_tip_title': '💡 Conseils :',
+        'edu_tip1': '• Mesurez votre doigt en fin de journée lorsque les doigts sont légèrement plus gros.',
+        'edu_tip2': '• Évitez de mesurer des doigts froids — ils sont plus petits que d\'habitude.',
+        'edu_tip3': '• Pour les bagues larges (plus de 6mm), envisagez de prendre une demi-taille au-dessus pour plus de confort.',
+        'edu_tip4': '• Votre main dominante a généralement des doigts légèrement plus gros.',
+        'edu_common_title': 'Erreurs Courantes à Éviter',
+        'edu_mistake1': '<strong>Mesurer le diamètre extérieur</strong> — mesurez toujours le diamètre intérieur là où le doigt passe.',
+        'edu_mistake2': '<strong>Utiliser une ficelle qui s\'étire</strong> — un matériau non extensible (papier, ruban) donne des résultats plus précis.',
+        'edu_mistake3': '<strong>Ignorer la taille de l\'articulation</strong> — la bague doit passer par-dessus l\'articulation. Si votre articulation est beaucoup plus grande que la base du doigt, mesurez les deux.',
+        'edu_mistake4': '<strong>Deviner pour quelqu\'un d\'autre</strong> — les tailles de bague sont personnelles. Empruntez une bague qu\'ils portent déjà pour obtenir le meilleur résultat.',
+        'footer_tools': 'Outils :',
+        'legal_heading': 'Informations Légales',
+        'privacy': 'Confidentialité',
+        'legal_notice': 'Mentions Légales',
+        'terms': 'CGU',
+        'copyright': '© 2026 Conan Holding. Tous droits réservés.'
+      }
+    };
+
+    let currentLang = navigator.language.startsWith('fr') ? 'fr' : 'en';
+
+    function t(key) {
+      return LANG[currentLang][key] || key;
+    }
+
+    function setLang(l) {
+      currentLang = l;
+      document.documentElement.lang = l;
+      document.querySelectorAll('[data-i18n]').forEach(function(el) {
+        var key = el.dataset.i18n;
+        if (LANG[l][key] !== undefined) {
+          el.innerHTML = LANG[l][key];
+        }
+      });
+      // Update lang button active states
+      document.querySelectorAll('.lang-btn').forEach(function(btn) {
+        btn.classList.toggle('active', btn.dataset.lang === l);
+      });
+    }
+
+    // Apply initial language
+    setLang(currentLang);
+  </script>
+</body>
+</html>
