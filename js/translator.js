@@ -5,7 +5,7 @@
 
 const LANG = {
   en: {
-    site_title: "Online Ruler in Actual Size (inches, cm/mm) — measure anything!",
+    site_title: "Actual Size Ruler — 8 mm, Inches & cm Online | Screen Measurement",
     h1: "Online Ruler — Actual Size Measurements",
     nav_home: "Home",
     nav_privacy: "Privacy Policy",
@@ -100,7 +100,7 @@ const LANG = {
     tip4_text: "After calibration, verify the ruler accuracy by measuring several objects of known size (a coin, a banknote, a business card). If they all match, your calibration is correct.",
   },
   fr: {
-    site_title: 'Règle en Ligne — Taille Réelle (pouces, cm/mm) — mesurez tout !',
+    site_title: 'Règle Taille Réelle — 8 mm, Pouces & cm en Ligne | Mesure sur Écran',
     h1: "Règle en Ligne — Mesures en Taille Réelle",
     nav_home: "Accueil",
     nav_privacy: "Politique de Confidentialité",
