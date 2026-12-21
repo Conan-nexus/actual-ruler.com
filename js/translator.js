@@ -6,6 +6,7 @@
 const LANG = {
   en: {
     site_title: "Actual Size Ruler — 8 mm, Inches & cm Online | Screen Measurement",
+    site_desc: "Measure anything on your screen with our actual size ruler. Check 8 mm, inches, or cm in real size. Calibrate once and measure instantly — free online ruler.",
     h1: "Online Ruler — Actual Size Measurements",
     nav_home: "Home",
     nav_privacy: "Privacy Policy",
@@ -101,6 +102,7 @@ const LANG = {
   },
   fr: {
     site_title: 'Règle Taille Réelle — 8 mm, Pouces & cm en Ligne | Mesure sur Écran',
+    site_desc: 'Mesurez n\'importe quoi sur votre écran avec notre règle taille réelle. Vérifiez 8 mm, pouces ou cm en taille réelle. Calibrez une fois et mesurez instantanément — règle en ligne gratuite.',
     h1: "Règle en Ligne — Mesures en Taille Réelle",
     nav_home: "Accueil",
     nav_privacy: "Politique de Confidentialité",
@@ -217,6 +219,11 @@ function setLang(lang) {
 }
 
 function translatePage() {
+  const titleKey = document.querySelector('title').getAttribute('data-i18n');
+  if (titleKey) document.title = t(titleKey);
+  const descEl = document.querySelector('meta[name="description"]');
+  const descKey = descEl && descEl.getAttribute('data-i18n-content');
+  if (descKey) descEl.content = t(descKey);
   const els = document.querySelectorAll('[data-i18n]');
   els.forEach(el => {
     const key = el.dataset.i18n;
@@ -227,7 +234,10 @@ function translatePage() {
     const key = el.dataset.i18nPlaceholder;
     el.placeholder = t(key);
   });
-  // Update HTML lang
+  document.querySelectorAll('[data-i18n-content]').forEach(el => {
+    const key = el.dataset.i18nContent;
+    if (key) el.content = t(key);
+  });
   document.documentElement.lang = currentLang;
 }
 
