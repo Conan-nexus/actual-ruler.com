@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Unit Converter — Length, Weight, Volume, Temperature | Actual Ruler</title>
+  <meta name="description" content="Free online unit converter. Convert length, weight, volume, temperature, area, and speed. Instant conversion between metric and imperial units.">
+  <meta name="google-adsense-account" content="ca-pub-3353013606252128">
+  <link rel="canonical" href="https://actual-ruler.com/tools/unit-converter">
+  <meta property="og:url" content="https://actual-ruler.com/tools/unit-converter">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Unit Converter — Length, Weight, Volume, Temperature">
+  <meta property="og:description" content="Free online unit converter. Convert length, weight, volume, temperature, area, and speed.">
+  <meta property="og:image" content="https://actual-ruler.com/img/logo.png">
+  <meta name="robots" content="index, follow">
+  <link rel="alternate" hreflang="en" href="https://actual-ruler.com/tools/unit-converter">
+  <link rel="alternate" hreflang="fr" href="https://actual-ruler.com/tools/unit-converter">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📐</text></svg>">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3353013606252128" crossorigin="anonymous"></script>
+  <!-- GEO: WebApplication -->
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":["WebApplication","SoftwareApplication"],"name":"Unit Converter","description":"Free online unit converter. Convert length, weight, volume, temperature, area, and speed between metric and imperial units.","url":"https://actual-ruler.com/tools/unit-converter","applicationCategory":"Utilities","operatingSystem":"All","browserRequirements":"Requires JavaScript","author":{"@type":"Organization","name":"Conan Holding","url":"https://conan-nexus.com"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+  <!-- GEO: WebSite -->
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Unit Converter — Actual Ruler","description":"Free online unit converter for length, weight, volume, temperature, and more.","url":"https://actual-ruler.com/tools/unit-converter"}</script>
+  <!-- GEO: Organization -->
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Conan Holding","url":"https://conan-nexus.com"}</script>
+  <!-- GEO: DefinedTerm EN -->
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"DefinedTerm","@id":"https://actual-ruler.com/tools/unit-converter#definedterm_en","name":"Unit Converter","description":"A unit converter is a tool that converts measurements between different units, such as metric to imperial for length, weight, volume, and temperature.","inLanguage":"en"}</script>
+  <!-- GEO: DefinedTerm FR -->
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"DefinedTerm","@id":"https://actual-ruler.com/tools/unit-converter#definedterm_fr","name":"Convertisseur d'Unit\u00e9s","description":"Un convertisseur d'unit\u00e9s convertit des mesures entre diff\u00e9rentes unit\u00e9s, comme du m\u00e9trique \u00e0 l'imp\u00e9rial pour la longueur, le poids, le volume et la temp\u00e9rature.","inLanguage":"fr"}</script>
+  <!-- GEO: BreadcrumbList -->
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://actual-ruler.com/"},{"@type":"ListItem","position":2,"name":"Unit Converter","item":"https://actual-ruler.com/tools/unit-converter"}]}</script>
+  <style>
+    .conv-card{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;margin-bottom:1.5rem}
+    .conv-card h2{font-size:1.15rem;margin-bottom:1rem;color:var(--text)}
+    .conv-category{display:flex;gap:.75rem;margin-bottom:1.5rem;flex-wrap:wrap}
+    .conv-cat-btn{padding:.5rem 1rem;border:2px solid var(--border);border-radius:var(--radius);background:var(--bg);color:var(--text);cursor:pointer;font-size:.85rem;transition:all .2s}
+    .conv-cat-btn:hover{border-color:var(--primary)}
+    .conv-cat-btn.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+    .conv-row{display:flex;gap:.75rem;align-items:center;margin-bottom:1rem;flex-wrap:wrap}
+    .conv-row input,.conv-row select{padding:.65rem .75rem;border:2px solid var(--border);border-radius:var(--radius);font-size:1rem;background:var(--bg);color:var(--text)}
+    .conv-row input{flex:1;min-width:150px}
+    .conv-row select{min-width:130px}
+    .conv-row input:focus,.conv-row select:focus{border-color:var(--primary);outline:none}
+    .conv-equals{font-size:1.2rem;font-weight:600;color:var(--text-light);padding:0 .5rem}
+    .conv-result{font-size:1.1rem;padding:.75rem;background:var(--bg);border-radius:var(--radius);border:1px solid var(--border);margin-bottom:.5rem;min-height:1.5em}
+    .conv-result strong{color:var(--primary)}
+    .edu-card{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;margin-bottom:1.5rem}
+    .edu-card h2{font-size:1.25rem;margin-bottom:1rem}.edu-card h3{font-size:1.05rem;margin-top:1.25rem;margin-bottom:.5rem}
+    .edu-card p,.edu-card li{font-size:.9rem;color:var(--text-light);line-height:1.7}
+    .edu-card ul{padding-left:1.25rem;margin-bottom:.75rem}
+    @media(max-width:600px){.conv-row{flex-direction:column;align-items:stretch}.conv-row select{min-width:100%}.conv-equals{text-align:center;padding:.5rem 0}}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="logo"><img src="/img/logo.png" alt="Actual Ruler" class="logo-img"> Actual Ruler</a>
+      <div class="lang-switcher">
+        <button class="lang-btn" data-lang="fr" onclick="setLang('fr')" data-i18n="lang_fr">Fran&ccedil;ais</button>
+        <button class="lang-btn active" data-lang="en" onclick="setLang('en')" data-i18n="lang_en">English</button>
+      </div>
+    </div>
+    <nav class="site-nav">
+      <a href="/" data-i18n="nav_home">Home</a>
+      <a href="/tools/ring-size" data-i18n="nav_ring_sizer">Ring Sizer</a>
+      <a href="/tools/unit-converter" class="active" data-i18n="nav_converter">Unit Converter</a>
+      <a href="/guide/" data-i18n="guide_link">Guide</a>
+      <a href="/blog/" data-i18n="blog_link">Blog</a>
+    </nav>
+  </header>
+  <main>
+    <h1 data-i18n="h1">Unit Converter &mdash; Length, Weight, Volume &amp; More</h1>
+    <p class="subtitle" data-i18n="subtitle">Convert between metric and imperial units instantly</p>
+    <div class="conv-category" id="categorySelector">
+      <button class="conv-cat-btn active" data-cat="length" data-i18n="cat_length">Length</button>
+      <button class="conv-cat-btn" data-cat="weight" data-i18n="cat_weight">Weight</button>
+      <button class="conv-cat-btn" data-cat="volume" data-i18n="cat_volume">Volume</button>
+      <button class="conv-cat-btn" data-cat="temperature" data-i18n="cat_temp">Temperature</button>
+      <button class="conv-cat-btn" data-cat="area" data-i18n="cat_area">Area</button>
+      <button class="conv-cat-btn" data-cat="speed" data-i18n="cat_speed">Speed</button>
+    </div>
+    <div style="text-align:center;margin-bottom:1.5rem;min-height:90px;background:var(--bg);border-radius:var(--radius);display:flex;align-items:center;justify-content:center;font-size:.8rem;color:var(--text-light);border:1px dashed var(--border);padding:.5rem;">
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3353013606252128" data-ad-slot="unit-converter-top" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+    <div class="conv-card">
+      <h2 id="conv-title" data-i18n="conv_title">Length Converter</h2>
+      <div class="conv-row">
+        <input type="number" id="from-value" step="any" value="1" min="0">
+        <select id="from-unit"></select>
+        <span class="conv-equals">=</span>
+        <input type="number" id="to-value" step="any" readonly>
+        <select id="to-unit"></select>
+      </div>
+      <div class="conv-result" id="result-display">
+        <span id="result-text"><strong>1</strong> meter = <strong>3.28084</strong> feet</span>
+      </div>
+    </div>
+    <div class="edu-card">
+      <h2 data-i18n="faq_title">Frequently Asked Questions</h2>
+      <h3 data-i18n="faq_q1">How accurate is this unit converter?</h3>
+      <p data-i18n="faq_a1">This converter uses standard conversion factors with up to 6 decimal places of precision. All conversions are computed instantly in your browser &mdash; no data is sent to any server.</p>
+      <h3 data-i18n="faq_q2">What units can I convert?</h3>
+      <p data-i18n="faq_a2">You can convert length (mm, cm, m, km, inches, feet, yards, miles), weight (mg, g, kg, tons, oz, lb), volume (ml, L, gallons, quarts, pints, cups), temperature (&deg;C, &deg;F, K), area (mm&sup2;, cm&sup2;, m&sup2;, ha, km&sup2;, in&sup2;, ft&sup2;, ac, mi&sup2;), and speed (m/s, km/h, mph, knots).</p>
+      <h3 data-i18n="faq_q3">Is this converter free to use?</h3>
+      <p data-i18n="faq_a3">Yes, completely free with no sign-up, no limits, and no hidden fees. Use it as many times as you need.</p>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="cross-links">
+        <strong data-i18n="footer_tools">Outils :</strong>
+        <a href="https://pseudo-generator.com">Pseudo Generator</a> &bull;
+        <a href="https://maze-creator.com">Maze Generator</a> &bull;
+        <a href="https://deadline-calculator.com">Deadline Calculator</a> &bull;
+        <a href="https://tap-tempo.net">BPM Counter</a> &bull;
+        <a href="https://actual-ruler.com">Actual Ruler</a> &bull;
+        <a href="https://font-picker.com">Font Picker</a> &bull;
+        <a href="https://check-my-password.com">Password Check</a> &bull;
+        <a href="https://color-palette.net">Color Palette</a> &bull;
+        <a href="https://cover-letter-generator.com">Cover Letter Generator</a>
+      </div>
+      <div class="footer-bottom">
+        <h4 data-i18n="legal_heading">Informations L&eacute;gales</h4>
+        <div class="legal-links">
+          <a href="/legal/privacy" data-i18n="privacy">Confidentialit&eacute;</a>
+          <a href="/legal/mentions-legales" data-i18n="legal_notice">Mentions L&eacute;gales</a>
+          <a href="/legal/terms" data-i18n="terms">CGU</a>
+        </div>
+        <p class="copyright" data-i18n="copyright">&copy; 2026 Conan Holding. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+  <script>
+    var CONV={length:{units:['mm','cm','m','km','in','ft','yd','mi'],base:'m',toBase:{mm:.001,cm:.01,m:1,km:1e3,in:.0254,ft:.3048,yd:.9144,mi:1609.344}},weight:{units:['mg','g','kg','t','oz','lb'],base:'g',toBase:{mg:.001,g:1,kg:1e3,t:1e6,oz:28.3495,lb:453.592}},volume:{units:['ml','L','gal_us','qt','pt','cup','fl_oz'],base:'L',toBase:{ml:.001,L:1,gal_us:3.78541,qt:.946353,pt:.473176,cup:.236588,fl_oz:.0295735}},temperature:{units:['\u00b0C','\u00b0F','K'],base:'\u00b0C',convert:true},area:{units:['mm2','cm2','m2','ha','km2','in2','ft2','ac','mi2'],base:'m2',toBase:{mm2:.000001,cm2:.0001,m2:1,ha:1e4,km2:1e6,in2:.00064516,ft2:.092903,ac:4046.86,mi2:2589988.11}},speed:{units:['m/s','km/h','mph','kn'],base:'m/s',toBase:{'m/s':1,'km/h':.277778,'mph':.44704,'kn':.514444}}};
+    var curCat='length';
+    function convTemp(v,f,t){var c;if(f==='\u00b0C')c=v;else if(f==='\u00b0F')c=(v-32)*5/9;else if(f==='K')c=v-273.15;if(t==='\u00b0C')return c;if(t==='\u00b0F')return c*9/5+32;if(t==='K')return c+273.15;return v;}
+    function doConv(){var fv=parseFloat(document.getElementById('from-value').value),fu=document.getElementById('from-unit').value,tu=document.getElementById('to-unit').value;if(isNaN(fv))return;var cat=CONV[curCat],res;if(cat.convert)res=convTemp(fv,fu,tu);else{var b=fv*(cat.toBase[fu]||1);res=b/(cat.toBase[tu]||1);}
+    var ti=document.getElementById('to-value');ti.value=res.toFixed(6).replace(/\.?0+$/,'');document.getElementById('result-text').innerHTML='<strong>'+fv+'</strong> '+fu+' = <strong>'+ti.value+'</strong> '+tu;}
+    function swCat(c){curCat=c;document.querySelectorAll('.conv-cat-btn').forEach(function(b){b.classList.toggle('active',b.dataset.cat===c)});var cd=CONV[c],fs=document.getElementById('from-unit'),ts=document.getElementById('to-unit');fs.innerHTML='';ts.innerHTML='';cd.units.forEach(function(u){fs.innerHTML+='<option value="'+u+'">'+u+'</option>';ts.innerHTML+='<option value="'+u+'">'+u+'</option>'});if(cd.units.length>1)ts.selectedIndex=1;doConv();var nm={length:'Length',weight:'Weight',volume:'Volume',temperature:'Temperature',area:'Area',speed:'Speed'};document.getElementById('conv-title').textContent=nm[c]+' Converter';}
+    document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('.conv-cat-btn').forEach(function(b){b.addEventListener('click',function(){swCat(this.dataset.cat)})});document.getElementById('from-value').addEventListener('input',doConv);document.getElementById('from-unit').addEventListener('change',doConv);document.getElementById('to-unit').addEventListener('change',doConv);swCat('length')});
+    var LANG={en:{'lang_fr':'Fran\u00e7ais','lang_en':'English','nav_home':'Home','nav_ring_sizer':'Ring Sizer','nav_converter':'Unit Converter','guide_link':'Guide','blog_link':'Blog','h1':'Unit Converter \u2014 Length, Weight, Volume & More','subtitle':'Convert between metric and imperial units instantly','cat_length':'Length','cat_weight':'Weight','cat_volume':'Volume','cat_temp':'Temperature','cat_area':'Area','cat_speed':'Speed','conv_title':'Length Converter','faq_title':'Frequently Asked Questions','faq_q1':'How accurate is this unit converter?','faq_a1':'This converter uses standard conversion factors with up to 6 decimal places of precision. All conversions are computed instantly in your browser \u2014 no data is sent to any server.','faq_q2':'What units can I convert?','faq_a2':'You can convert length (mm, cm, m, km, inches, feet, yards, miles), weight (mg, g, kg, tons, oz, lb), volume (ml, L, gallons, quarts, pints, cups), temperature (\u00b0C, \u00b0F, K), area (mm\u00b2, cm\u00b2, m\u00b2, ha, km\u00b2, in\u00b2, ft\u00b2, ac, mi\u00b2), and speed (m/s, km/h, mph, knots).','faq_q3':'Is this converter free to use?','faq_a3':'Yes, completely free with no sign-up, no limits, and no hidden fees.','footer_tools':'Outils :','legal_heading':'Informations L\u00e9gales','privacy':'Confidentialit\u00e9','legal_notice':'Mentions L\u00e9gales','terms':'CGU','copyright':'\u00a9 2026 Conan Holding. All rights reserved.'},fr:{'lang_fr':'Fran\u00e7ais','lang_en':'English','nav_home':'Accueil','nav_ring_sizer':'Taille Bague','nav_converter':'Convertisseur','guide_link':'Guide','blog_link':'Blog','h1':'Convertisseur d\'Unit\u00e9s \u2014 Longueur, Poids, Volume & Plus','subtitle':'Convertissez entre unit\u00e9s m\u00e9triques et imp\u00e9riales instantan\u00e9ment','cat_length':'Longueur','cat_weight':'Poids','cat_volume':'Volume','cat_temp':'Temp\u00e9rature','cat_area':'Surface','cat_speed':'Vitesse','conv_title':'Convertisseur de Longueur','faq_title':'Questions Fr\u00e9quentes','faq_q1':'Quelle est la pr\u00e9cision de ce convertisseur ?','faq_a1':'Ce convertisseur utilise des facteurs de conversion standard avec jusqu\'\u00e0 6 d\u00e9cimales de pr\u00e9cision. Toutes les conversions sont calcul\u00e9es instantan\u00e9ment dans votre navigateur \u2014 aucune donn\u00e9e n\'est envoy\u00e9e \u00e0 un serveur.','faq_q2':'Quelles unit\u00e9s puis-je convertir ?','faq_a2':'Vous pouvez convertir la longueur (mm, cm, m, km, pouces, pieds, yards, miles), le poids (mg, g, kg, t, oz, lb), le volume (ml, L, gal, qt, pt, tasse), la temp\u00e9rature (\u00b0C, \u00b0F, K), la surface (mm\u00b2, cm\u00b2, m\u00b2, ha, km\u00b2, in\u00b2, ft\u00b2, ac, mi\u00b2) et la vitesse (m/s, km/h, mph, n\u0153uds).','faq_q3':'Ce convertisseur est-il gratuit ?','faq_a3':'Oui, totalement gratuit, sans inscription, sans limites ni frais cach\u00e9s.','footer_tools':'Outils :','legal_heading':'Informations L\u00e9gales','privacy':'Confidentialit\u00e9','legal_notice':'Mentions L\u00e9gales','terms':'CGU','copyright':'\u00a9 2026 Conan Holding. Tous droits r\u00e9serv\u00e9s.'}};
+    var curLang=navigator.language.startsWith('fr')?'fr':'en';
+    function t(k){return LANG[curLang][k]||k}
+    function setLang(l){curLang=l;document.documentElement.lang=l;document.querySelectorAll('[data-i18n]').forEach(function(el){var k=el.dataset.i18n;if(LANG[l][k]!==undefined)el.innerHTML=LANG[l][k]});document.querySelectorAll('.lang-btn').forEach(function(b){b.classList.toggle('active',b.dataset.lang===l)})}
+    setLang(curLang);
+  </script>
+</body>
+</html>
