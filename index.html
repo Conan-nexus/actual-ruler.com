@@ -10,6 +10,44 @@
   <link rel="alternate" hreflang="fr" href="https://actual-ruler.com/">
   <link rel="alternate" hreflang="x-default" href="https://actual-ruler.com/">
   <link rel="canonical" href="https://actual-ruler.com/">
+  <!-- GEO: JSON-LD Schema.org WebApplication + SoftwareApplication -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": ["WebApplication", "SoftwareApplication"],
+    "name": "Online Ruler",
+    "description": "Free online ruler. Measure anything in inches, centimeters, millimeters in real size on your screen.",
+    "url": "https://actual-ruler.com",
+    "applicationCategory": "Utilities",
+    "operatingSystem": "All",
+    "browserRequirements": "Requires JavaScript",
+    "author": {"@type": "Organization", "name": "Conan Holding", "url": "https://conan-nexus.com"},
+    "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+    "mainEntity": [
+      {"@type": "HowTo", "name": "How to use an online ruler", "step": [
+        {"@type": "HowToStep", "text": "Open actual-ruler.com on any device with a screen."},
+        {"@type": "HowToStep", "text": "Select your preferred unit: inches, centimeters, or millimeters."},
+        {"@type": "HowToStep", "text": "Hold your object against the screen and read the measurement."}
+      ]},
+      {"@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": "Is the online ruler accurate?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, the ruler is calibrated to your screen size for accurate measurements."}},
+        {"@type": "Question", "name": "Can I measure in inches and centimeters?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, you can switch between inches, centimeters, and millimeters."}}
+      ]}
+    ]
+  }
+  </script>
+  <!-- GEO: DefinedTerm -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "DefinedTerm",
+    "@id": "https://actual-ruler.com#definedterm",
+    "name": "Online Ruler",
+    "description": "An online ruler is a digital measuring tool that uses your screen to measure objects in inches, centimeters, or millimeters.",
+    "inLanguage": ["en", "fr"],
+    "image": "https://actual-ruler.com/og-image.png"
+  }
+  </script>
   <meta property="og:url" content="https://actual-ruler.com/">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://actual-ruler.com/img/logo.png">
@@ -109,6 +147,8 @@
     <div style="text-align:center;margin-top:1.5rem;min-height:90px;background:var(--bg);border-radius:var(--radius);display:flex;align-items:center;justify-content:center;font-size:0.8rem;color:var(--text-light);border:1px dashed var(--border);padding:0.5rem;">
       <!-- AdSense Ad Unit -->
     </div>
+    <!-- GEO: Definition paragraph -->
+    <p style="font-size:0.95rem;color:#666;margin-bottom:1.5rem;line-height:1.6;" data-i18n="geo_def"><strong>Online Ruler</strong> is a free online tool that lets you measure objects directly on your screen. It works in inches, centimeters, and millimeters, and calibrates automatically to your display size.</p>
     <!-- How-to Section with Schema.org HowTo -->
     <section class="card" itemscope itemtype="https://schema.org/HowTo">
       <h2 itemprop="name" data-i18n="howto_title">How to Measure with the Online Ruler</h2>

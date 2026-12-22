@@ -1,0 +1,28 @@
+# Actual Ruler — Free Online Ruler
+
+> Free online ruler. Measure anything in inches, centimeters, millimeters in real size on your screen.
+
+## Site URL
+https://actual-ruler.com
+
+## Description
+Actual Ruler turns your screen into a precise measuring tool. Calibrate once and measure any object in inches, cm, or mm. Works on any device — laptop, tablet, or phone.
+
+## Key Features
+- **Calibration**: Enter screen diagonal or select device model for accurate PPI
+- **Units**: Inches, centimeters (cm), and millimeters (mm)
+- **Drag-to-measure**: Click and drag on the ruler to measure objects
+- **Multi-device**: Works on MacBook, iPhone, iPad, Samsung, Pixel, and more
+
+## Tools
+- **Online Ruler** — https://actual-ruler.com — Main measurement tool
+- **Ring Sizer** — https://actual-ruler.com/tools/ring-size — Measure ring size online
+
+## Content
+- **Guide** — https://actual-ruler.com/guide/ — How to measure with an online ruler
+- **Blog EN** — https://actual-ruler.com/blog/ — Tips, guides and comparisons
+- **Blog FR** — https://actual-ruler.com/blog/fr/ — Astuces et guides en français
+
+## Language
+- English (EN)
+- French (FR)

@@ -64,6 +64,8 @@ const LANG = {
     howto_step4: "Place your object next to the screen and click-and-drag across the ruler to measure its length.",
     howto_step5: "Read the measurement in centimeters (cm), millimeters (mm), and inches on the display.",
     howto_guide_link: "📖 Full guide:",
+    // GEO definition
+    geo_def: "Online Ruler is a free online tool that lets you measure objects directly on your screen. It works in inches, centimeters, and millimeters, and calibrates automatically to your display size.",
     // === FAQ section ===
     faq_title: "Frequently Asked Questions",
     faq_q1: "How accurate is this online ruler?",
@@ -158,6 +160,8 @@ const LANG = {
     howto_step4: "Placez votre objet contre l'écran et faites glisser le curseur sur la règle pour mesurer sa longueur.",
     howto_step5: "Lisez la mesure en centimètres (cm), millimètres (mm) et pouces sur l'affichage.",
     howto_guide_link: "📖 Guide complet :",
+    // GEO definition
+    geo_def: "La <strong>Règle en ligne</strong> est un outil gratuit qui vous permet de mesurer des objets directement sur votre écran. Elle fonctionne en pouces, centimètres et millimètres, et se calibre automatiquement à la taille de votre écran.",
     // === Section FAQ ===
     faq_title: "Questions Fréquentes",
     faq_q1: "Quelle est la précision de cette règle en ligne ?",
